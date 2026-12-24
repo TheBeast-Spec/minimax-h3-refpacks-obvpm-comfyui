@@ -20,8 +20,8 @@ Video walkthrough: [Noncoder on YouTube](https://www.youtube.com/@noncoderr).
 ## Quick start
 
 1. Install the [dependencies](#dependencies) and the [models](#models), then restart ComfyUI.
-2. **Make at least one RefPack first** (group **0**, below). The workflow can't run until a pack exists, because every Pack slot starts empty.
-3. Press **R** to refresh, pick your packs in group **1**, write a prompt in group **2**, and press **Run**.
+2. **Make at least one RefPack first** (group **0**, below). The workflow can't run until a pack exists.
+3. Press **R** to refresh, pick a pack in **Pack 1** (group **1**), write a prompt in group **2**, and press **Run**. Slots 2 to 8 are off until you [turn them on](#1--characters-pick-your-refpacks).
 4. Review the clip in the timeline (group **3**). Keep it with **Add to timeline**, then click the clip's pin and choose **Extend new** for the next scene. Each new clip carries motion from the last one.
 5. When the film is done, upscale the whole timeline (group **5**).
 
@@ -39,7 +39,12 @@ Packs save to `models/refpacks/`. A name that already exists isn't overwritten.
 
 ## 1 · Characters: pick your RefPacks
 
-There are 8 slots. In each one you need, pick a pack, turn **enabled** on and set its **role**:
+There are 8 slots. Slot 1 is on. Slots 2 to 8 start bypassed (purple). To use one:
+
+1. Select its **Pack** and **Role** nodes together and press **Ctrl+B**.
+2. Pick a pack and set its **role**.
+
+Don't leave a slot switched on with no pack picked, because ComfyUI won't make the video. Once a slot has a pack, you can use its **enabled** toggle to turn it on and off.
 
 | Role | Use it for |
 |---|---|
@@ -51,6 +56,8 @@ There are 8 slots. In each one you need, pick a pack, turn **enabled** on and se
 | `motion` | a video reference |
 
 Each role is numbered in slot order: the first enabled character is `<Character 1>`, the next is `<Character 2>`, the first location is `<Location 1>`, the first voice is `<Audio 1>`, and so on. After a run, the **Picture map** shows every tag, the pack behind it, and the subject definitions the encoder wrote for you. Turn off the slots a scene doesn't need.
+
+If ComfyUI marks **Voice clip**, **Photo 1** or **Photo 2** in group **0** red when you press **Run**, ignore it. Those are only needed for saving a new character or voice, and the video still generates.
 
 ## 2 · Prompt & Seed
 
@@ -99,7 +106,7 @@ Most files are in [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMa
 
 ## Privacy and testing
 
-The JSON was rebuilt from an allowlist: prompts, file names, pack selections, project folders, timeline state, previews and session metadata were removed, and model paths were cut to plain file names. No images, RefPacks, voices, videos or model weights are included. The cleaned graph was checked node for node against the original. It has not been run as a fresh generation after cleaning.
+The JSON was rebuilt from an allowlist: prompts, file names, pack selections, project folders, timeline state, previews and session metadata were removed, and model paths were cut to plain file names. No images, RefPacks, voices, videos or model weights are included. The cleaned graph was checked node for node against the original. It opens on ComfyUI 0.49.3 with no missing nodes, and its inputs were checked against ComfyUI's rules with one, two and three packs. It has not been run as a fresh generation after cleaning.
 
 ## Credits
 
